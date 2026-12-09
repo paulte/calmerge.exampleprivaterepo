@@ -41,4 +41,4 @@ jobs:
   check:
     needs: check-config
     if: needs.check-config.outputs.has_config == 'true'
-    uses: paulte/calmerge/.github/workflows/check-configuration.yml@bb9681a145110702dd74127e303d869e2a8c4984 # main
+    uses: paulte/calmerge/.github/workflows/check-configuration.yml@e1bc90ff73bbb592063e35aa2deeb349b61f8afb # main
