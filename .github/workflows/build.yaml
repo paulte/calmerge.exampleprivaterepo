@@ -45,4 +45,4 @@ jobs:
     name: Build Calendar
     needs: check-config
     if: needs.check-config.outputs.has_config == 'true'
-    uses: paulte/calmerge/.github/workflows/build-calendar.yml@7924753f4f1c14bf7f48e5d3292c85ffb79a760f # main
+    uses: paulte/calmerge/.github/workflows/build-calendar.yml@d9e591cf33fda203d45aa83f56a99d03cc171583 # main
