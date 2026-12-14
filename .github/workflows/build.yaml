@@ -14,8 +14,8 @@ permissions:
       - main
 
   schedule:
-    # The public example rebuilds weekly. For a live clone, use "0 */6 * * *"
-    # to rebuild every six hours (UTC).
+    # The public template checks for configuration weekly; it does not build a feed.
+    # For a configured live clone, use "0 */6 * * *" to rebuild every six hours (UTC).
     - cron: "0 0 * * 1"
 
   workflow_dispatch:
