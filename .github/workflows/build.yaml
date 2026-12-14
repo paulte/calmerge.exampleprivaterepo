@@ -14,7 +14,9 @@ permissions:
       - main
 
   schedule:
-    - cron: "0 */6 * * *"
+    # The public example rebuilds weekly. For a live clone, use "0 */6 * * *"
+    # to rebuild every six hours (UTC).
+    - cron: "0 0 * * 1"
 
   workflow_dispatch:
 
