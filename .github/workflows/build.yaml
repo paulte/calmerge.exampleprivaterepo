@@ -1,8 +1,7 @@
 ---
 name: Build Calendar
 
-permissions:
-  contents: write
+permissions: {}
 
 "on":
   push:
@@ -23,6 +22,8 @@ permissions:
 jobs:
   check-config:
     name: Check calendar configuration
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
 
     outputs:
@@ -31,6 +32,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Check for calendars.yaml
         id: check
@@ -45,6 +48,8 @@ jobs:
 
   build:
     name: Build Calendar
+    permissions:
+      contents: write
     needs: check-config
     if: needs.check-config.outputs.has_config == 'true'
     uses: paulte/calmerge/.github/workflows/build-calendar.yml@366c390549091602e9f5800cc93361c83473d1b2 # main
